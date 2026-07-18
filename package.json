@@ -1,0 +1,27 @@
+{
+  "name": "cmh-11ty-starter",
+  "version": "1.0.0",
+  "description": "A minimal Eleventy (11ty) starter — pick portfolio, resume, art site, or blog and delete the rest.",
+  "scripts": {
+    "start": "eleventy --serve",
+    "build": "eleventy",
+    "clean": "rm -rf _site"
+  },
+  "keywords": [
+    "11ty",
+    "eleventy",
+    "starter",
+    "static-site"
+  ],
+  "author": "Creative Mind Habits",
+  "license": "MIT",
+  "devDependencies": {
+    "@11ty/eleventy": "^3.1.5"
+  },
+  "dependencies": {
+    "@11ty/eleventy-plugin-rss": "^3.0.0",
+    "luxon": "^3.7.2",
+    "markdown-it": "^14.1.1",
+    "markdown-it-anchor": "^9.2.0"
+  }
+}

@@ -1,0 +1,16 @@
+---
+layout: layouts/base.njk
+title: Gallery
+permalink: /gallery/
+---
+<h1>Gallery</h1>
+<p>Add new pieces as `.md` files in <code>src/pages/gallery/</code>.</p>
+<ul class="card-grid">
+  {% for piece in collections.gallery %}
+  <li class="card">
+    {% if piece.data.image %}<img src="{{ piece.data.image }}" alt="{{ piece.data.title }}">{% endif %}
+    <h2>{{ piece.data.title }}</h2>
+    {% if piece.data.medium %}<p class="post-meta">{{ piece.data.medium }}</p>{% endif %}
+  </li>
+  {% endfor %}
+</ul>
