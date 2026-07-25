@@ -17,6 +17,11 @@ eventually.
 **Free to use for anything, including commercial work. No credit required**
 (though the footer credit is there if you'd like to leave it).
 
+### 👉 New to this? Start with [QUICKSTART.md](QUICKSTART.md)
+
+The whole process on one page, in five steps, about an hour. Everything else on
+this page is detail you can read later.
+
 ---
 
 ## What you're getting
@@ -41,10 +46,10 @@ anybody.
 
 ## Start here
 
-**If you've never done this before, read
-[docs/01-getting-set-up.md](docs/01-getting-set-up.md).** It walks you through
-installing the two free programs you need, on Mac or Windows, and getting the
-site running on your own computer. Give it half an hour.
+**Never done this before?** [QUICKSTART.md](QUICKSTART.md) is the whole thing on
+one page. If you want the same steps with more hand-holding and an explanation
+of what a terminal actually is, read
+[docs/01-getting-set-up.md](docs/01-getting-set-up.md) instead.
 
 If you already have Node and a code editor:
 
@@ -64,6 +69,7 @@ Read them in order the first time. After that, use them as reference.
 
 | | |
 |---|---|
+| **[Quick start](QUICKSTART.md)** | The whole process on one page. Start here if you're new. |
 | **[1. Getting set up](docs/01-getting-set-up.md)** | Installing what you need, opening a terminal without fear, and getting the site running. Includes what all these things actually are. |
 | **[2. Making it yours](docs/02-make-it-yours.md)** | Your name, photo, colours, menu, links. The part that feels like filling in a profile. |
 | **[3. Adding your content](docs/03-add-your-content.md)** | Writing posts, adding projects and artwork, using images, making new pages. |
