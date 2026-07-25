@@ -1,14 +1,36 @@
 ---
 layout: layouts/base.njk
-title: Blog
+title: Notes
 permalink: /blog/
+description: Writing, work notes, and things I'm still figuring out.
 ---
-<h1>Blog</h1>
+{# The list of all your blog posts. The posts themselves live in src/posts/. #}
+
+<h1>{{ title }}</h1>
+<p class="page-intro">{{ description }}</p>
+
+{% if site.blog.showTags and collections.tagList.length %}
+<ul class="tags" style="margin-bottom:2.5rem">
+  {% for tag in collections.tagList %}
+  <li><a class="tag" href="/tags/{{ tag | slug }}/">{{ tag }}</a></li>
+  {% endfor %}
+</ul>
+{% endif %}
+
+{% if collections.posts.length %}
 <ul class="post-list">
   {% for post in collections.posts %}
   <li>
-    <a href="{{ post.url }}">{{ post.data.title }}</a>
-    <p class="post-meta">{{ post.date | readableDate }}</p>
+    <h3><a href="{{ post.url }}">{{ post.data.title }}</a></h3>
+    <div class="post-meta">
+      <time datetime="{{ post.date | htmlDateString }}">{{ post.date | readableDate }}</time>
+      {% if site.blog.showReadingTime %}<span>{{ post.templateContent | readingTime }}</span>{% endif %}
+      {% if post.data.draft %}<span class="draft-flag">Draft</span>{% endif %}
+    </div>
+    <p>{{ post.data.description or (post.templateContent | excerpt) }}</p>
   </li>
   {% endfor %}
 </ul>
+{% else %}
+<p class="muted">No posts yet. Add a markdown file to <code>src/posts/</code> and it'll appear here.</p>
+{% endif %}

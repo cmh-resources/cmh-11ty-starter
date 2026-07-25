@@ -1,0 +1,23 @@
+{# One project card. Used on the homepage and on the portfolio page, so
+   there's only one place to change how a card looks.
+   Expects a variable called `project`. #}
+
+<li class="card">
+  {% if project.data.image %}
+  <a href="{{ project.url }}">
+    <img class="card__image" src="{{ project.data.image }}" alt="{{ project.data.imageAlt or project.data.title }}" loading="lazy">
+  </a>
+  {% endif %}
+  <div class="card__body">
+    <h3 class="card__title"><a href="{{ project.url }}">{{ project.data.title }}</a></h3>
+    {% if project.data.year or project.data.role %}
+    <div class="post-meta" style="margin-bottom:.6rem">
+      {% if project.data.role %}<span>{{ project.data.role }}</span>{% endif %}
+      {% if project.data.year %}<span>{{ project.data.year }}</span>{% endif %}
+      {% if project.data.draft %}<span class="draft-flag">Draft</span>{% endif %}
+    </div>
+    {% endif %}
+    {% if project.data.summary %}<p class="card__summary">{{ project.data.summary }}</p>{% endif %}
+    <a class="card__link" href="{{ project.url }}">Read more →</a>
+  </div>
+</li>

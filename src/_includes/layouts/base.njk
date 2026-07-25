@@ -1,13 +1,26 @@
+{# The outer shell every page sits inside: the head, the menu at the top,
+   your content in the middle, the footer at the bottom.
+
+   `{{ content | safe }}` is the hole where each page's own content goes. #}
+
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{ site.language or 'en' }}">
 <head>
 {% include "partials/head.njk" %}
 </head>
 <body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
 {% include "partials/header.njk" %}
-<main class="site-main">
-{{ content | safe }}
+
+<main class="site-main" id="main">
+  <div class="wrap{% if wide %} wrap-wide{% endif %}">
+    {{ content | safe }}
+  </div>
 </main>
+
 {% include "partials/footer.njk" %}
+
 </body>
 </html>

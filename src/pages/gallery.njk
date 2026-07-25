@@ -2,15 +2,32 @@
 layout: layouts/base.njk
 title: Gallery
 permalink: /gallery/
+wide: true
+description: Finished pieces, studies, and things that didn't go anywhere.
 ---
-<h1>Gallery</h1>
-<p>Add new pieces as `.md` files in <code>src/pages/gallery/</code>.</p>
-<ul class="card-grid">
+{# Your gallery. Each piece is a small markdown file in src/pages/gallery/
+   holding just a title, a medium and an image — it gets no page of its own. #}
+
+<h1>{{ title }}</h1>
+<p class="page-intro">{{ description }}</p>
+
+{% if collections.gallery.length %}
+<ul class="gallery">
   {% for piece in collections.gallery %}
-  <li class="card">
-    {% if piece.data.image %}<img src="{{ piece.data.image }}" alt="{{ piece.data.title }}">{% endif %}
-    <h2>{{ piece.data.title }}</h2>
-    {% if piece.data.medium %}<p class="post-meta">{{ piece.data.medium }}</p>{% endif %}
+  <li>
+    <figure>
+      {% if piece.data.image %}
+      <img src="{{ piece.data.image }}" alt="{{ piece.data.imageAlt or piece.data.title }}" loading="lazy">
+      {% endif %}
+      <figcaption>
+        <strong>{{ piece.data.title }}</strong>
+        {% if piece.data.medium %}{{ piece.data.medium }}{% endif %}
+        {% if piece.data.draft %} <span class="draft-flag">Draft</span>{% endif %}
+      </figcaption>
+    </figure>
   </li>
   {% endfor %}
 </ul>
+{% else %}
+<p class="muted">No pieces yet. Add a markdown file to <code>src/pages/gallery/</code> and drop an image in <code>src/assets/images/</code>.</p>
+{% endif %}

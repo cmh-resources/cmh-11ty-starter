@@ -1,8 +1,16 @@
+{# The bar across the top: your name on the left, your menu on the right.
+   To change what's in the menu, edit `nav:` in src/_data/site.js. #}
+
 <header class="site-header">
-  <a class="site-title" href="/">{{ site.name }}</a>
-  <nav class="site-nav">
-    {% for item in site.nav %}
-    <a href="{{ item.url }}">{{ item.label }}</a>
-    {% endfor %}
-  </nav>
+  <div class="wrap wrap-wide site-header__inner">
+    <a class="site-title" href="/">{{ site.name }}</a>
+
+    {% if site.nav.length %}
+    <nav class="site-nav" aria-label="Main menu">
+      {% for item in site.nav %}
+      <a href="{{ item.url }}"{% if page.url == item.url %} aria-current="page"{% endif %}>{{ item.label }}</a>
+      {% endfor %}
+    </nav>
+    {% endif %}
+  </div>
 </header>

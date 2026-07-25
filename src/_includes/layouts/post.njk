@@ -1,12 +1,34 @@
 ---
 layout: layouts/base.njk
 ---
+{# The layout for a single blog post. Every file in src/posts/ uses this. #}
+
 <article class="post">
   <header class="post-header">
     <h1>{{ title }}</h1>
-    <p class="post-meta">{{ date | readableDate }} · {{ content | readingTime }}</p>
+    <div class="post-meta">
+      <time datetime="{{ date | htmlDateString }}">{{ date | readableDate }}</time>
+      {% if site.blog.showReadingTime %}<span>{{ content | readingTime }}</span>{% endif %}
+      {% if draft %}<span class="draft-flag">Draft</span>{% endif %}
+    </div>
+
+    {% if site.blog.showTags and tags %}
+    <ul class="tags" style="margin-top:.9rem">
+      {% for tag in tags %}
+      <li><a class="tag" href="/tags/{{ tag | slug }}/">{{ tag }}</a></li>
+      {% endfor %}
+    </ul>
+    {% endif %}
   </header>
+
   <div class="post-content">
     {{ content | safe }}
   </div>
+
+  {% set newer = collections.posts | getPreviousCollectionItem %}
+  {% set older = collections.posts | getNextCollectionItem %}
+  <nav class="post-footer" aria-label="More posts">
+    <span>{% if newer %}<a href="{{ newer.url }}">← {{ newer.data.title }}</a>{% endif %}</span>
+    <span>{% if older %}<a href="{{ older.url }}">{{ older.data.title }} →</a>{% endif %}</span>
+  </nav>
 </article>

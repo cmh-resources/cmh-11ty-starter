@@ -1,3 +1,30 @@
+{# The bottom of every page. Edit `footer:` and `social:` in
+   src/_data/site.js to change what appears here. #}
+
+{% from "partials/icons.njk" import icon %}
+
 <footer class="site-footer">
-  <p>&copy; {% year %} {{ site.name }}. Built with <a href="https://www.11ty.dev/" target="_blank" rel="noopener">Eleventy</a>.</p>
+  <div class="wrap wrap-wide site-footer__inner">
+    <div>
+      <p>&copy; {% year %} {{ site.name }}.</p>
+      {% if site.footer.text %}<p>{{ site.footer.text }}</p>{% endif %}
+      {% if site.footer.showCredit %}
+      <p>Built with <a href="https://www.11ty.dev/" target="_blank" rel="noopener">Eleventy</a>,
+        from a <a href="https://creativemindhabits.com" target="_blank" rel="noopener">Creative Mind Habits</a> starter.</p>
+      {% endif %}
+    </div>
+
+    {% if site.social.length %}
+    <ul class="social">
+      {% for link in site.social %}
+      <li>
+        <a href="{{ link.url }}"{% if 'mailto:' not in link.url %} target="_blank" rel="me noopener"{% endif %}>
+          {{ icon(link.icon, link.label) }}
+          <span class="visually-hidden">{{ link.label }}</span>
+        </a>
+      </li>
+      {% endfor %}
+    </ul>
+    {% endif %}
+  </div>
 </footer>

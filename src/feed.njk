@@ -2,24 +2,28 @@
 permalink: /feed.xml
 eleventyExcludeFromCollections: true
 ---
+{# Your RSS feed. People can subscribe to your posts in a reader app without
+   an algorithm deciding whether they see them. You don't need to edit this —
+   it updates itself whenever you publish a post. #}
 <?xml version="1.0" encoding="utf-8"?>
-<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="{{ site.language or 'en' }}">
   <title>{{ site.name }}</title>
   <subtitle>{{ site.description }}</subtitle>
-  <link href="{{ site.url }}/feed.xml" rel="self"/>
-  <link href="{{ site.url }}/"/>
+  <link href="{{ '/feed.xml' | absoluteUrl(site.url) }}" rel="self"/>
+  <link href="{{ '/' | absoluteUrl(site.url) }}"/>
   <updated>{{ collections.posts | getNewestCollectionItemDate | dateToRfc3339 }}</updated>
-  <id>{{ site.url }}/</id>
+  <id>{{ '/' | absoluteUrl(site.url) }}</id>
   <author>
     <name>{{ site.name }}</name>
   </author>
-  {% for post in collections.posts | head(15) %}
+  {% for post in collections.posts | head(20) %}
   <entry>
     <title>{{ post.data.title }}</title>
     <link href="{{ post.url | absoluteUrl(site.url) }}"/>
     <updated>{{ post.date | dateToRfc3339 }}</updated>
     <id>{{ post.url | absoluteUrl(site.url) }}</id>
     {% if post.data.description %}<summary>{{ post.data.description }}</summary>{% endif %}
+    <content type="html">{{ post.templateContent | htmlToAbsoluteUrls(post.url | absoluteUrl(site.url)) }}</content>
   </entry>
   {% endfor %}
 </feed>

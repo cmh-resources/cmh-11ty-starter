@@ -1,7 +1,32 @@
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>{{ title or "Site Title" }}{% if title %} · {{ site.name }}{% endif %}</title>
+{# Everything inside the <head> of every page: the browser tab title, the
+   description search engines read, and the preview card that shows up when
+   someone shares your link. You rarely need to touch this. #}
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>{% if title and title != site.name %}{{ title }} · {{ site.name }}{% else %}{{ site.name }}{% if site.tagline %} · {{ site.tagline }}{% endif %}{% endif %}</title>
+
 <meta name="description" content="{{ description or site.description }}">
+<meta name="author" content="{{ site.name }}">
+<link rel="canonical" href="{{ page.url | absoluteUrl(site.url) }}">
+
+{# The preview card for social media #}
+<meta property="og:type" content="{{ pageType or 'website' }}">
+<meta property="og:site_name" content="{{ site.name }}">
+<meta property="og:title" content="{{ title or site.name }}">
+<meta property="og:description" content="{{ description or site.description }}">
+<meta property="og:url" content="{{ page.url | absoluteUrl(site.url) }}">
+{% set shareImage = image or site.shareImage %}
+{% if shareImage %}
+<meta property="og:image" content="{{ shareImage | absoluteUrl(site.url) }}">
+<meta name="twitter:card" content="summary_large_image">
+{% else %}
+<meta name="twitter:card" content="summary">
+{% endif %}
+
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" href="/feed.xml" type="application/atom+xml" title="{{ site.name }}">
+
+{% include "partials/theme.njk" %}
 <link rel="stylesheet" href="/assets/css/style.css">
-{% if collections.posts %}<link rel="alternate" href="/feed.xml" type="application/atom+xml" title="{{ site.name }}">{% endif %}

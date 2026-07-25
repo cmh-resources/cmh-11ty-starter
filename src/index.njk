@@ -1,15 +1,109 @@
 ---
 layout: layouts/base.njk
-title: Home
+wide: true
 ---
-<h1>Welcome to {{ site.name }}</h1>
-<p>This is the Eleventy (11ty) starter from Creative Mind Habits. It ships with four example page types — pick the one that matches what you're building and delete the rest:</p>
+{# YOUR HOMEPAGE
 
-<ul class="post-list">
-  <li><strong><a href="/blog/">Blog</a></strong> — a posts collection with an RSS feed, dates, and reading time.</li>
-  <li><strong><a href="/portfolio/">Portfolio</a></strong> — a project grid for freelance/dev/design work.</li>
-  <li><strong><a href="/resume/">Resume</a></strong> — a single-page CV layout.</li>
-  <li><strong><a href="/gallery/">Art site</a></strong> — an image gallery for visual work.</li>
-</ul>
+   Most of what shows up here is controlled from src/_data/site.js — your
+   photo, your intro, which sections appear and how many things each one
+   shows. Try changing something there first before editing this file.
 
-<p>See the <a href="https://github.com/cmh-resources/cmh-11ty-starter#readme">README</a> for setup instructions.</p>
+   If you want to rearrange the sections, move the blocks below around.
+   Each one starts with a comment saying what it is. #}
+
+
+{# ---- THE SETUP CHECKLIST -------------------------------------------------
+   Only visible while `setupMode: true` in site.js. Set it to false and this
+   whole block disappears. You can also delete it entirely once you're
+   comfortable — nothing else depends on it. #}
+{% if site.setupMode %}
+<div class="setup">
+  <h2>👋 Your site is running</h2>
+  <p>This panel is only visible to you. Here's what to do next:</p>
+  <ol>
+    <li>Open <code>src/_data/site.js</code> and put your own name, tagline and intro in it. Save the file and watch this page update by itself.</li>
+    <li>Try changing <code>theme:</code> in that same file to <code>"ink"</code>, <code>"dusk"</code> or <code>"bloom"</code> to see the site change colour.</li>
+    <li>Replace the example work in <code>src/pages/projects/</code> and <code>src/pages/gallery/</code> with your own.</li>
+    <li>Write your first post in <code>src/posts/</code>. Copy an existing one and change it.</li>
+    <li>Delete the pages you don't want, and take them out of the menu in <code>site.js</code>.</li>
+    <li>Publish it — <a href="https://github.com/cmh-resources/cmh-11ty-starter/blob/main/docs/04-publish.md">docs/04-publish.md</a> walks you through it.</li>
+  </ol>
+  <p class="setup__footnote">When you're done, set <code>setupMode: false</code> in <code>src/_data/site.js</code> to hide this. Stuck on something? Read <a href="https://github.com/cmh-resources/cmh-11ty-starter/blob/main/docs/05-when-it-breaks.md">docs/05-when-it-breaks.md</a>.</p>
+</div>
+{% endif %}
+
+
+{# ---- HERO: your photo, name, tagline and introduction ------------------- #}
+<section class="hero {{ 'hero--no-photo' if not site.author.photo }}">
+  {% if site.author.photo %}
+  <img class="hero__photo" src="{{ site.author.photo }}" alt="{{ site.author.photoAlt }}" width="116" height="116">
+  {% endif %}
+  <div>
+    <h1 class="hero__name">{{ site.name }}</h1>
+    {% if site.tagline %}<p class="hero__tagline">{{ site.tagline }}</p>{% endif %}
+    {% if site.author.intro %}<div class="hero__intro">{{ site.author.intro | markdown | safe }}</div>{% endif %}
+    {% if site.home.button.label %}
+    <a class="button" href="{{ site.home.button.url }}">{{ site.home.button.label }}</a>
+    {% endif %}
+  </div>
+</section>
+
+
+{# ---- SELECTED WORK ------------------------------------------------------ #}
+{% if site.home.showProjects and collections.projects.length %}
+<section class="section">
+  <div class="section__head">
+    <h2>{{ site.home.projectsTitle }}</h2>
+    <a class="section__more" href="/portfolio/">{{ site.home.projectsLinkLabel }} →</a>
+  </div>
+  <ul class="card-grid">
+    {% for project in collections.projects | limit(site.home.projectsCount) %}
+    {% include "partials/project-card.njk" %}
+    {% endfor %}
+  </ul>
+</section>
+{% endif %}
+
+
+{# ---- FROM THE SKETCHBOOK ------------------------------------------------ #}
+{% if site.home.showGallery and collections.gallery.length %}
+<section class="section">
+  <div class="section__head">
+    <h2>{{ site.home.galleryTitle }}</h2>
+    <a class="section__more" href="/gallery/">{{ site.home.galleryLinkLabel }} →</a>
+  </div>
+  <ul class="gallery gallery--preview">
+    {% for piece in collections.gallery | limit(site.home.galleryCount) %}
+    <li>
+      <figure>
+        {% if piece.data.image %}<img src="{{ piece.data.image }}" alt="{{ piece.data.imageAlt or piece.data.title }}" loading="lazy">{% endif %}
+        <figcaption><strong>{{ piece.data.title }}</strong>{% if piece.data.medium %}{{ piece.data.medium }}{% endif %}</figcaption>
+      </figure>
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+{% endif %}
+
+
+{# ---- RECENT WRITING ----------------------------------------------------- #}
+{% if site.home.showPosts and collections.posts.length %}
+<section class="section">
+  <div class="section__head">
+    <h2>{{ site.home.postsTitle }}</h2>
+    <a class="section__more" href="/blog/">{{ site.home.postsLinkLabel }} →</a>
+  </div>
+  <ul class="post-list">
+    {% for post in collections.posts | limit(site.home.postsCount) %}
+    <li>
+      <h3><a href="{{ post.url }}">{{ post.data.title }}</a></h3>
+      <div class="post-meta">
+        <time datetime="{{ post.date | htmlDateString }}">{{ post.date | readableDate }}</time>
+        {% if post.data.draft %}<span class="draft-flag">Draft</span>{% endif %}
+      </div>
+      <p>{{ post.data.description or (post.templateContent | excerpt) }}</p>
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+{% endif %}

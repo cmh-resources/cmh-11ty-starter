@@ -1,17 +1,22 @@
 ---
 layout: layouts/base.njk
-title: Portfolio
+title: Work
 permalink: /portfolio/
+wide: true
+description: A few things I've made, and what went into making them.
 ---
-<h1>Portfolio</h1>
-<p>A selection of projects. Add new ones as `.md` files in <code>src/pages/projects/</code>.</p>
+{# The grid of all your projects. Each project is a markdown file in
+   src/pages/projects/ — copy one to add another. #}
+
+<h1>{{ title }}</h1>
+<p class="page-intro">{{ description }}</p>
+
+{% if collections.projects.length %}
 <ul class="card-grid">
   {% for project in collections.projects %}
-  <li class="card">
-    {% if project.data.image %}<img src="{{ project.data.image }}" alt="">{% endif %}
-    <h2>{{ project.data.title }}</h2>
-    <p>{{ project.data.summary }}</p>
-    {% if project.data.link %}<a href="{{ project.data.link }}" target="_blank" rel="noopener">View project &rarr;</a>{% endif %}
-  </li>
+  {% include "partials/project-card.njk" %}
   {% endfor %}
 </ul>
+{% else %}
+<p class="muted">Nothing here yet. Add a markdown file to <code>src/pages/projects/</code> and it'll appear.</p>
+{% endif %}

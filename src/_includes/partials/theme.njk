@@ -1,0 +1,43 @@
+{# ===========================================================================
+   Turns your choices in _data/site.js into the colours the site actually
+   uses. You shouldn't need to edit this — change `theme:`, `colorMode:` and
+   `accentColor:` in site.js instead.
+   =========================================================================== #}
+
+{% set t = themes[site.theme] or themes.cream %}
+{% set customAccent = site.accentColor | trim %}
+
+{%- macro palette(p) -%}
+    --bg: {{ p.bg }};
+    --surface: {{ p.surface }};
+    --fg: {{ p.fg }};
+    --muted: {{ p.muted }};
+    --border: {{ p.border }};
+  {%- if customAccent %}
+    --accent: {{ customAccent }};
+    --accent-contrast: {{ customAccent | readableOn }};
+  {%- else %}
+    --accent: {{ p.accent }};
+    --accent-contrast: {{ p.accentContrast }};
+  {%- endif %}
+{%- endmacro -%}
+
+<style>
+  :root {
+    --font-heading: {{ t.fonts.heading | safe }};
+    --font-body: {{ t.fonts.body | safe }};
+    --font-mono: {{ t.fonts.mono | safe }};
+    --radius: {{ t.radius }};
+  }
+
+  {% if site.colorMode == "dark" %}
+  :root { {{ palette(t.dark) }} }
+  {% elif site.colorMode == "light" %}
+  :root { {{ palette(t.light) }} }
+  {% else %}
+  :root { {{ palette(t.light) }} }
+  @media (prefers-color-scheme: dark) {
+    :root { {{ palette(t.dark) }} }
+  }
+  {% endif %}
+</style>
