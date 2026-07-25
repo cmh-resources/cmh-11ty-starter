@@ -1,46 +1,127 @@
-# CMH 11ty Starter
+# A website starter for people who don't code
 
-A minimal [Eleventy](https://www.11ty.dev/) starter from [Creative Mind Habits](https://creativemindhabits.com), free to use for any project.
+You don't need to become a developer before you're allowed to make your own
+website.
 
-## Quick start
+This is a complete, working website — blog, portfolio, gallery, about page, the
+lot — that you download and make yours. It's for the person who's used Wix or
+Squarespace or Canva, wants something that actually feels like theirs, and has
+been put off by every tutorial that opens with "first, install Node and clone
+the repository."
+
+You'll still learn things. That's the point. But you'll learn them while
+building something real, with a working site in front of you the whole time,
+instead of memorising a language first and hoping you get to make something
+eventually.
+
+**Free to use for anything, including commercial work. No credit required**
+(though the footer credit is there if you'd like to leave it).
+
+---
+
+## What you're getting
+
+Not an empty folder. A finished website with:
+
+- **A homepage** with your photo, your introduction, and sections for your work
+  and your writing
+- **A blog** with tags, drafts, an RSS feed, and reading times
+- **A portfolio** where each project gets its own page
+- **A gallery** for artwork or photographs
+- **About, contact and resume pages**, ready to rewrite
+- **Four colour themes**, switched by typing one word
+- **A settings file** that reads like filling in a profile, not like programming
+- **A guide** that assumes you've never opened a terminal
+
+It's fast, it works on phones, it works in light and dark mode, it's readable by
+screen readers, and there's no cookie banner because there's nothing tracking
+anybody.
+
+---
+
+## Start here
+
+**If you've never done this before, read
+[docs/01-getting-set-up.md](docs/01-getting-set-up.md).** It walks you through
+installing the two free programs you need, on Mac or Windows, and getting the
+site running on your own computer. Give it half an hour.
+
+If you already have Node and a code editor:
 
 ```bash
 npm install
-npm run start
+npm start
 ```
 
-Site runs at `http://localhost:8080`.
+Then open <http://localhost:8080>. Edit `src/_data/site.js`, save, and watch the
+page change by itself.
 
-```bash
-npm run build   # build to _site/
-npm run clean   # remove _site/
-```
+---
 
-## Pick your site type
+## The guide
 
-The homepage links to four example page types. Keep the one you need and delete the rest (and their entries in `src/_data/site.js` nav / `src/index.njk`):
+Read them in order the first time. After that, use them as reference.
 
-- **Blog** — `src/pages/blog.njk` + `src/posts/*.md`. Posts sort newest-first automatically and publish to an RSS feed at `/feed.xml`. Add a post by copying `src/posts/hello-world.md`.
-- **Portfolio** — `src/pages/portfolio.njk` + `src/pages/projects/*.md`. Add a project by copying `src/pages/projects/example-project.md`.
-- **Resume** — `src/pages/resume.md`, a single markdown page. Just edit the content directly.
-- **Art site** — `src/pages/gallery.njk` + `src/pages/gallery/*.md`. Add a piece by copying `src/pages/gallery/example-piece.md` and dropping an image in `src/assets/`.
+| | |
+|---|---|
+| **[1. Getting set up](docs/01-getting-set-up.md)** | Installing what you need, opening a terminal without fear, and getting the site running. Includes what all these things actually are. |
+| **[2. Making it yours](docs/02-make-it-yours.md)** | Your name, photo, colours, menu, links. The part that feels like filling in a profile. |
+| **[3. Adding your content](docs/03-add-your-content.md)** | Writing posts, adding projects and artwork, using images, making new pages. |
+| **[4. Publishing it](docs/04-publish.md)** | Getting it onto the internet with a real address, free, in about twenty minutes. |
+| **[5. When it breaks](docs/05-when-it-breaks.md)** | It will. Here's how to read the error, fix it, and undo things. Read this *before* something goes wrong. |
+| **[6. Going further](docs/06-going-further.md)** | Custom fonts, new page types, and what's worth learning next. |
+| **[Working with AI](docs/ai-prompts.md)** | How to use ChatGPT or Claude as a helper without ending up with a pile of code you don't understand. Includes prompts you can copy. |
 
-## Site settings
+---
 
-Edit `src/_data/site.js` for your site name, description, URL, and nav links — these are used across every page and in the RSS feed.
+## The idea behind this
 
-## Structure
+Most tutorials start too far ahead. They assume you know what npm is, what a
+terminal does, and why anyone would want a static site generator.
 
-```
-src/
-  _data/site.js       — global site settings
-  _includes/layouts/  — base.njk (shell) and post.njk (blog post)
-  _includes/partials/ — head, header, footer
-  assets/              — CSS, favicon, images (copied as-is to output)
-  pages/               — static pages + example page types
-  posts/               — blog posts (if using the blog)
-```
+Meanwhile, asking an AI to "build me a website" from nothing tends to produce a
+pile of disconnected files. Not because the AI is bad at it, but because you
+don't yet know what to ask for, what should exist, whether what came back is
+right, or what to do when it breaks.
 
-## License
+This starter is the missing middle. You get a structure that already works, so
+your questions become specific and answerable — "which file controls the
+homepage introduction?" rather than "how do I make a website?" — and you stay in
+control of a thing you understand.
 
-MIT — see [LICENSE](LICENSE).
+Three pieces, and you need all three: the **template** gives you structure, the
+**guide** gives you enough understanding to stay in charge, and **AI** helps
+with the parts you haven't learned yet.
+
+---
+
+## What it's built on
+
+[Eleventy](https://www.11ty.dev/) — a static site generator. It takes your
+writing and your layouts and turns them into a plain, fast website. No database,
+no logins, no monthly fee, nothing to keep updated for security. The finished
+site is just files, which is why you can host it for free and why it'll still
+work in ten years.
+
+You own all of it. If you ever outgrow this starter, everything in `src/` comes
+with you.
+
+---
+
+## Commands
+
+| Command | What it does |
+|---|---|
+| `npm install` | Downloads the tools. Run once, at the start. |
+| `npm start` | Runs the site on your computer at `localhost:8080` and reloads when you save. |
+| `npm run build` | Makes the finished site in the `_site` folder. |
+| `npm run clean` | Deletes the `_site` folder. Occasionally useful when things get weird. |
+
+---
+
+## From Creative Mind Habits
+
+Made by [Creative Mind Habits](https://creativemindhabits.com). If you build
+something with it, I'd genuinely like to see it.
+
+MIT licensed — see [LICENSE](LICENSE).

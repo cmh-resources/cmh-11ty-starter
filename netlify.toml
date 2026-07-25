@@ -1,0 +1,12 @@
+# Tells Netlify how to build your site, so you don't have to type these
+# settings in yourself when you connect your repository.
+#
+# You don't need to edit this file. It's here so that publishing works on the
+# first try — see docs/04-publish.md.
+
+[build]
+  command = "npm run build"
+  publish = "_site"
+
+[build.environment]
+  NODE_VERSION = "22"

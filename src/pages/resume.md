@@ -38,8 +38,7 @@ Cover art direction · Being genuinely fine with revisions
 ## Contact
 
 [hello@example.com](mailto:hello@example.com) ·
-[Instagram](https://instagram.com/yourname) ·
-[Download a PDF version](/assets/images/profile.svg)
+[Instagram](https://instagram.com/yourname)
 
 <div class="note">
 
