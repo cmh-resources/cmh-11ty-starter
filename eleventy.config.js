@@ -6,7 +6,7 @@
    posts together.
 
    You almost certainly don't need to change anything here. If you're just
-   getting started, close this file — everything you actually want to change
+   getting started, close this file. Everything you actually want to change
    lives in src/_data/site.js.
 
    (If you're curious later, docs/06-going-further.md walks through what the
@@ -95,7 +95,7 @@ module.exports = function (eleventyConfig) {
      Colour helper
      --------------------------------------------------------------------
      If you set your own accentColor in site.js, this works out whether
-     black or white text sits more readably on top of it — so your buttons
+     black or white text sits more readably on top of it, so your buttons
      never end up white-on-yellow.
      ---------------------------------------------------------------------- */
   eleventyConfig.addFilter("readableOn", (hex) => {
@@ -114,7 +114,7 @@ module.exports = function (eleventyConfig) {
   });
 
   /* ----------------------------------------------------------------------
-     Collections — the groups of things your pages loop through
+     Collections: the groups of things your pages loop through
      ---------------------------------------------------------------------- */
 
   // Blog posts, newest first. Anything with `draft: true` in its front
@@ -142,7 +142,7 @@ module.exports = function (eleventyConfig) {
       .sort((a, b) => (a.data.order || 99) - (b.data.order || 99))
   );
 
-  // Every tag used across your posts, alphabetically — used to build a
+  // Every tag used across your posts, alphabetically, used to build a
   // page for each one at /tags/whatever/
   eleventyConfig.addCollection("tagList", (collectionApi) => {
     const tags = new Set();
@@ -188,7 +188,7 @@ module.exports = function (eleventyConfig) {
     templateFormats: ["md", "njk", "html"],
 
     // Deliberately off. It means you can type absolutely anything into your
-    // posts — curly brackets, percent signs, code samples — and it comes out
+    // posts (curly brackets, percent signs, code samples) and it comes out
     // on the page exactly as written, instead of the build failing with a
     // confusing error. Templating still works in .njk files, which is where
     // it belongs.

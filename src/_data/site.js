@@ -2,15 +2,15 @@
    YOUR SITE SETTINGS
    --------------------------------------------------------------------------
    This is the main file you edit. Almost everything you'd want to change
-   about your site — your name, your photo, your colours, your menu, your
-   links — lives right here.
+   about your site (your name, your photo, your colours, your menu, your
+   links) lives right here.
 
    HOW TO EDIT THIS FILE
    Everything between quote marks "like this" is yours to change.
    Keep the quote marks. Keep the commas at the end of each line.
    Anything after a // is a note to you, and the computer ignores it.
 
-   If you break something, don't panic — see docs/05-when-it-breaks.md.
+   If you break something, don't panic, see docs/05-when-it-breaks.md.
    ========================================================================== */
 
 module.exports = {
@@ -27,7 +27,7 @@ module.exports = {
   // homepage. Keep it under about twelve words.
   tagline: "Illustrator and occasional writer, working slowly on purpose.",
 
-  // A sentence describing your site. Nobody sees this on the page — it's
+  // A sentence describing your site. Nobody sees this on the page. It's
   // what shows up in Google results and when someone shares your link.
   description:
     "The portfolio, sketchbook and notes of Sam Rivers, an illustrator working in ink and gouache.",
@@ -47,7 +47,7 @@ module.exports = {
 
   // SETUP MODE
   // While this is true, your homepage shows a checklist reminding you what
-  // to personalise. Change it to false when you're done — the checklist
+  // to personalise. Change it to false when you're done, and the checklist
   // disappears, and it never appears on your published site.
   setupMode: true,
 
@@ -68,7 +68,7 @@ module.exports = {
     // Two or three sentences introducing yourself. This is the first thing
     // people read, so write it the way you'd say it out loud.
     intro:
-      "I draw for books, magazines, and people who email me nice things. I've kept this site since 2019 as a place to put work that doesn't fit anywhere else — finished pieces, half-finished pieces, and notes about how they got made.",
+      "I draw for books, magazines, and people who email me nice things. I've kept this site since 2019 as a place to put work that doesn't fit anywhere else: finished pieces, half-finished pieces, and notes about how they got made.",
   },
 
   /* ------------------------------------------------------------------
@@ -79,9 +79,9 @@ module.exports = {
   // See src/_data/themes.js for what each one looks like.
   theme: "cream",
 
-  // "auto"  — follows the visitor's own light/dark setting (recommended)
-  // "light" — always light
-  // "dark"  — always dark
+  // "auto"  follows the visitor's own light/dark setting (recommended)
+  // "light" always light
+  // "dark"  always dark
   colorMode: "auto",
 
   // Want a different accent colour than your theme's? Put a hex code here,
@@ -110,7 +110,7 @@ module.exports = {
        github, instagram, bluesky, mastodon, linkedin, youtube,
        twitter, tiktok, substack, email, rss, website
      Use a name that isn't on the list and the label shows as plain text
-     instead — which is also fine.
+     instead, which is also fine.
      Delete any line you don't use. An empty list is fine too.
      ------------------------------------------------------------------ */
 

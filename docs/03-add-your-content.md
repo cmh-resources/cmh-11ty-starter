@@ -48,18 +48,18 @@ tags:
 That block between the dashes is called **front matter**. It's information
 *about* the post rather than part of it.
 
-- **`title`** — the heading, and the browser tab
-- **`date`** — written year-month-day. Controls the order posts appear in;
+- **`title`**: the heading, and the browser tab
+- **`date`**: written year-month-day. Controls the order posts appear in;
   newest first
-- **`description`** — optional. One sentence, shown on the blog list and in
+- **`description`**: optional. One sentence, shown on the blog list and in
   search results. If you leave it out, the site uses your opening lines instead
-- **`tags`** — optional. Each tag gets its own page at `/tags/whatever/`. Use
+- **`tags`**: optional. Each tag gets its own page at `/tags/whatever/`. Use
   two or three, and reuse the same ones, or they stop meaning anything
-- **`draft: true`** — optional. See below
+- **`draft: true`**: optional. See below
 
 Everything below the closing `---` is the post itself, written in Markdown.
 If you haven't written Markdown before, the site has a cheat sheet built in at
-**`/blog/markdown-in-five-minutes/`** — it's a five-minute read and covers
+**`/blog/markdown-in-five-minutes/`**. It's a five-minute read and covers
 everything you'll actually use.
 
 Save the file, and the post appears on `/blog/` immediately.
@@ -90,7 +90,7 @@ draft: true
 ```
 
 The post now shows when you're previewing on your own computer, with a "Draft"
-badge, and is left out completely when you publish — no page, no link, nothing
+badge, and is left out completely when you publish: no page, no link, nothing
 in the RSS feed.
 
 Delete the line when you're ready. This is what lets you leave half-finished
@@ -107,7 +107,7 @@ Copy `northwater-packaging.md` and rename it. The front matter has more in it:
 
 ```yaml
 ---
-title: Northwater Coffee — packaging
+title: Northwater Coffee packaging
 summary: Labels for a four-bag range, printed two-colour.
 role: Illustration
 client: Northwater Coffee
@@ -120,13 +120,13 @@ linkLabel: See the finished thing
 ---
 ```
 
-- **`summary`** — one line, shown on the card in the grid
-- **`role`, `client`, `year`** — small grey text under the title. Delete any
+- **`summary`**: one line, shown on the card in the grid
+- **`role`, `client`, `year`**: small grey text under the title. Delete any
   line you don't want; nothing breaks
-- **`order`** — the number decides position. `1` first, `2` second. Give a new
+- **`order`**: the number decides position. `1` first, `2` second. Give a new
   project `0` to push it to the front
-- **`image`** — the card and header image. See the images section below
-- **`link`** and **`linkLabel`** — optional button at the bottom. Delete both if
+- **`image`**: the card and header image. See the images section below
+- **`link`** and **`linkLabel`**: optional button at the bottom. Delete both if
   the work isn't online
 
 Below the front matter, write about the project. The examples show one shape
@@ -140,7 +140,7 @@ Projects support `draft: true` too.
 ## Adding artwork to the gallery
 
 Gallery pieces live in **`src/pages/gallery/`**. These are the simplest files on
-the site — front matter only, no writing underneath, and they don't get a page
+the site: front matter only, no writing underneath, and they don't get a page
 of their own. They just appear in the grid.
 
 ```yaml
@@ -155,8 +155,8 @@ order: 1
 
 That's the whole file. Copy one, change five lines, drop your image in, done.
 
-The gallery arranges itself around whatever shapes your images are — tall,
-wide, square, all mixed together — so you don't have to crop anything to fit.
+The gallery arranges itself around whatever shapes your images are (tall,
+wide, square, all mixed together) so you don't have to crop anything to fit.
 
 ---
 
@@ -200,7 +200,7 @@ Aim for:
 | Images inside a post | 1200px | under 250 KB |
 | Your profile photo | 600px square | under 150 KB |
 
-Use [Squoosh](https://squoosh.app) — free, runs in your browser, nothing
+Use [Squoosh](https://squoosh.app): free, runs in your browser, nothing
 uploaded anywhere. Drop the image in, drag the quality slider until it looks
 about 70%, download. You'll rarely see the difference and the page will load
 several times faster.

@@ -1,5 +1,5 @@
 ---
-title: Northwater Coffee — packaging
+title: Northwater Coffee packaging
 summary: Labels for a four-bag range, printed two-colour so the small runs stayed affordable.
 role: Illustration
 client: Northwater Coffee
@@ -23,5 +23,5 @@ shop.
 ## Outcome
 
 The range has been in shops for eighteen months. They've added two more origins
-since, and both were drawn by their in-house designer using the same rules —
+since, and both were drawn by their in-house designer using the same rules,
 which I take as the actual measure of whether a system worked.

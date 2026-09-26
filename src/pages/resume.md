@@ -12,11 +12,11 @@ Illustrator, ink and gouache. Available for editorial and cover work.
 
 ## Experience
 
-**Freelance illustrator** — self-employed (2019–present)
+**Freelance illustrator**, self-employed (2019–present)
 Editorial illustration, book covers and packaging for clients across publishing
 and food. Work runs from single spot drawings to full cover art direction.
 
-**Junior designer** — Marbled Press (2017–2019)
+**Junior designer**, Marbled Press (2017–2019)
 Layout and production for a small independent publisher. Learned typesetting
 the hard way, on a deadline, in a basement.
 

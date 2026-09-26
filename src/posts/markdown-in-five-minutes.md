@@ -8,7 +8,7 @@ tags:
 
 All the writing on this site is done in something called **Markdown**. It's just
 normal typing with a few symbols that mean "make this bold" or "make this a
-heading". You already know most of it — it's the same shorthand people have been
+heading". You already know most of it, because it's the same shorthand people have been
 using in emails and messages for years.
 
 Here's the whole thing. Keep this post around while you're getting started, then
@@ -22,7 +22,7 @@ delete it.
 #### Smaller still
 ```
 
-Don't use a single `#` in your posts — the post title at the top of the page is
+Don't use a single `#` in your posts, because the post title at the top of the page is
 already the main heading, and having two confuses screen readers and search
 engines. Start at `##`.
 
@@ -58,7 +58,7 @@ Leave a blank line before a list starts, or it won't work.
 Two things to know:
 
 1. **Put the file in `src/assets/images/` first.** Then the path in your post
-   starts with `/assets/images/` — no matter which folder the post is in.
+   starts with `/assets/images/`, no matter which folder the post is in.
 2. **The bit in square brackets matters.** It's read aloud to people who can't
    see the image, and it shows up if the image fails to load. Describe what's in
    the picture, not "image" or "photo".
@@ -117,11 +117,11 @@ tags:
 ---
 ```
 
-- `title` — shows as the heading, and in the browser tab
-- `date` — controls the order posts appear in. Write it as year-month-day
-- `description` — one sentence, shows on the blog list page and in search results
-- `tags` — optional. Each one gets its own page at `/tags/whatever/`
-- `draft: true` — optional. Add this line and the post shows while you're
+- `title`: shows as the heading, and in the browser tab
+- `date`: controls the order posts appear in. Write it as year-month-day
+- `description`: one sentence, shows on the blog list page and in search results
+- `tags`: optional. Each one gets its own page at `/tags/whatever/`
+- `draft: true`: optional. Add this line and the post shows while you're
   previewing on your own computer, but stays off the published site
 
 The dashes and the spacing matter here. Everywhere else, Markdown is forgiving.

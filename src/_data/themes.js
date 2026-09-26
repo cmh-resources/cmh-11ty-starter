@@ -12,7 +12,7 @@
    copy one of the blocks below, give it a new name, change the colours,
    and then put that name in `site.js`.
 
-   Colours are hex codes. You can get them from any colour picker —
+   Colours are hex codes. You can get them from any colour picker,
    https://coolors.co is a friendly one.
    ========================================================================== */
 
@@ -27,11 +27,11 @@ const fonts = {
 
 module.exports = {
   /* ---------------------------------------------------------------------
-     CREAM — warm paper, ink text, forest green. Serif headings.
+     CREAM: warm paper, ink text, forest green. Serif headings.
      Good for: writers, bloggers, anyone who wants a calm, bookish feel.
      --------------------------------------------------------------------- */
   cream: {
-    label: "Cream — warm paper and ink, serif headings",
+    label: "Cream: warm paper and ink, serif headings",
     fonts: { heading: fonts.serif, body: fonts.sans, mono: fonts.mono },
     radius: "10px",
     light: {
@@ -55,12 +55,12 @@ module.exports = {
   },
 
   /* ---------------------------------------------------------------------
-     INK — high contrast black and white, bold sans headings.
+     INK: high contrast black and white, bold sans headings.
      Good for: designers, photographers, anyone who wants the work to shout
      and the page to stay quiet.
      --------------------------------------------------------------------- */
   ink: {
-    label: "Ink — high contrast black and white, bold sans headings",
+    label: "Ink: high contrast black and white, bold sans headings",
     fonts: { heading: fonts.sans, body: fonts.sans, mono: fonts.mono },
     radius: "2px",
     light: {
@@ -84,12 +84,12 @@ module.exports = {
   },
 
   /* ---------------------------------------------------------------------
-     DUSK — deep blue night, soft lilac accent. Dark by default.
+     DUSK: deep blue night, soft lilac accent. Dark by default.
      Good for: musicians, game people, anyone whose work looks better on
      a dark background.
      --------------------------------------------------------------------- */
   dusk: {
-    label: "Dusk — deep blue night with a lilac accent",
+    label: "Dusk: deep blue night with a lilac accent",
     fonts: { heading: fonts.sans, body: fonts.sans, mono: fonts.mono },
     radius: "14px",
     light: {
@@ -113,11 +113,11 @@ module.exports = {
   },
 
   /* ---------------------------------------------------------------------
-     BLOOM — soft peach and terracotta, rounded corners.
+     BLOOM: soft peach and terracotta, rounded corners.
      Good for: illustrators, makers, small shops, anything handmade.
      --------------------------------------------------------------------- */
   bloom: {
-    label: "Bloom — soft peach and terracotta, rounded and friendly",
+    label: "Bloom: soft peach and terracotta, rounded and friendly",
     fonts: { heading: fonts.serif, body: fonts.sans, mono: fonts.mono },
     radius: "18px",
     light: {

@@ -30,7 +30,7 @@ Before publishing either way, open `src/_data/site.js` and find:
 url: "https://example.com",
 ```
 
-You don't know your real address yet — you'll get it in a few minutes. Leave it
+You don't know your real address yet. You'll get it in a few minutes. Leave it
 for now, and **come back and change it once you do**. It's used for your RSS
 feed, your sitemap, and social media previews. Everything else works regardless.
 
@@ -98,18 +98,18 @@ In GitHub Desktop:
 5. Click **Publish repository** at the top
 
 Untick "Keep this code private" if you'd like people to be able to see and learn
-from your setup. Either is fine — a private repository still publishes a public
+from your setup. Either is fine, because a private repository still publishes a public
 website.
 
 Your project is now backed up on GitHub.
 
-> **You may notice `node_modules` isn't included.** That's deliberate — it's
+> **You may notice `node_modules` isn't included.** That's deliberate. It's
 > enormous and it can be re-downloaded any time with `npm install`. The
 > `.gitignore` file handles this for you.
 
 ### Step 4: Connect Netlify
 
-1. Sign up at [netlify.com](https://netlify.com) — choose **Sign up with
+1. Sign up at [netlify.com](https://netlify.com), and choose **Sign up with
    GitHub**, it saves a step
 2. **Add new site → Import an existing project**
 3. Choose **GitHub**, authorise it, pick your repository
@@ -134,7 +134,7 @@ willing to say out loud.
 This is the payoff. Whenever you've changed something:
 
 1. Open GitHub Desktop
-2. Look at the list of changes (a nice sanity check — it shows exactly what
+2. Look at the list of changes (a nice sanity check, it shows exactly what
    you altered)
 3. Type a short summary: `Added three new projects`
 4. **Commit to main**
@@ -151,7 +151,7 @@ That's the whole workflow. Five clicks.
 
 Equally good, equally free. Sign up at
 [pages.cloudflare.com](https://pages.cloudflare.com), connect GitHub, and use
-the same two settings — build command `npm run build`, output directory `_site`.
+the same two settings: build command `npm run build`, output directory `_site`.
 
 One difference: **the contact form won't work on Cloudflare Pages.** Netlify has
 form handling built in; Cloudflare doesn't. If you're using the form, either
@@ -165,7 +165,7 @@ on `src/pages/contact.md`.
 `yourname.com` instead of `curious-marzipan.netlify.app`.
 
 Buy one from [Namecheap](https://namecheap.com),
-[Porkbun](https://porkbun.com) or [Cloudflare](https://cloudflare.com) — expect
+[Porkbun](https://porkbun.com) or [Cloudflare](https://cloudflare.com). Expect
 £8–15 a year. Avoid GoDaddy; the renewal prices climb and the upsells never stop.
 
 Then in Netlify: **Domain management → Add a domain**, type yours, and follow
@@ -189,7 +189,7 @@ Commit, push, done.
 
 ## What if I break the live site?
 
-You won't, really — but if a change goes wrong, both Netlify and Cloudflare keep
+You won't, really, but if a change goes wrong, both Netlify and Cloudflare keep
 every previous version. In Netlify, go to **Deploys**, find one from before the
 problem, and click **Publish deploy**. Your site is back in about five seconds.
 
@@ -213,5 +213,5 @@ That last one takes thirty seconds and catches most things.
 
 ---
 
-**Next: [5. When it breaks →](05-when-it-breaks.md)** — worth reading before
+**Next: [5. When it breaks →](05-when-it-breaks.md)**, worth reading before
 anything goes wrong, not after.

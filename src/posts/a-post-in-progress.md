@@ -1,7 +1,7 @@
 ---
 title: A post I haven't finished yet
 date: 2026-07-20
-description: This one is a draft — it shows here on your computer but won't appear on your published site.
+description: This one is a draft. It shows here on your computer but won't appear on your published site.
 draft: true
 tags:
   - notes
@@ -15,7 +15,7 @@ draft: true
 ```
 
 While you're previewing the site on your own computer, drafts show up so you can
-see how they're coming along. When you publish, they're left out — no link to
+see how they're coming along. When you publish, they're left out: no link to
 them, nothing in the RSS feed, no page at all.
 
 Delete the `draft: true` line when you're ready for the world to read it.

@@ -1,5 +1,5 @@
 ---
-title: Fen & Field — cover series
+title: Fen & Field cover series
 summary: Six covers for a small press nature-writing imprint, drawn in ink and finished by hand.
 role: Illustration & lettering
 client: Fen & Field
@@ -39,7 +39,7 @@ you only make the mistake of once.
 
 **This is an example project.** Each project is one markdown file in
 `src/pages/projects/`. Copy this file, rename it, and change the block at the
-top plus the writing underneath. The `order:` number decides where it sits — 1
+top plus the writing underneath. The `order:` number decides where it sits, and 1
 comes first.
 
 </div>

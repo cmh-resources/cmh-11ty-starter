@@ -1,5 +1,5 @@
 ---
-title: The Quarterly Review — editorial
+title: The Quarterly Review, editorial
 summary: "A running commission: one full-page illustration per issue, usually with about a week's notice."
 role: Illustration
 client: The Quarterly Review

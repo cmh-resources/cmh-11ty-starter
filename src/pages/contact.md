@@ -38,7 +38,7 @@ you need it, and what you're able to pay. I'll usually reply within a few days.
 
 <div class="note">
 
-**About this form.** A website like yours is just files — there's no computer
+**About this form.** A website like yours is just files, and there's no computer
 sitting behind it to catch a form submission. So the form above needs a helper
 service to actually deliver the message.
 

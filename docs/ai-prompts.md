@@ -41,16 +41,16 @@ back-and-forth and stops the AI suggesting things from a different framework
 entirely.
 
 > I'm customising a website built with Eleventy (11ty) version 3. I'm not a
-> developer — please explain things in plain language and don't assume I know
+> developer, so please explain things in plain language and don't assume I know
 > the terminology.
 >
 > The structure is:
-> - `src/_data/site.js` — my settings: name, photo, colours, menu, social links
-> - `src/_data/themes.js` — colour themes
-> - `src/_includes/layouts/` — page layouts, written in Nunjucks
-> - `src/_includes/partials/` — reusable chunks: header, footer, project card
-> - `src/pages/` — my pages, `src/posts/` — my blog posts, in Markdown
-> - `src/assets/css/style.css` — all the styling
+> - `src/_data/site.js`: my settings: name, photo, colours, menu, social links
+> - `src/_data/themes.js`: colour themes
+> - `src/_includes/layouts/`: page layouts, written in Nunjucks
+> - `src/_includes/partials/`: reusable chunks, header, footer, project card
+> - `src/pages/` for my pages, `src/posts/` for my blog posts, in Markdown
+> - `src/assets/css/style.css`: all the styling
 > - Colours come from CSS variables like `var(--accent)` and `var(--fg)`,
 >   which are set by the theme
 >
@@ -67,7 +67,7 @@ keeping somewhere you can copy it again.
 ### Understanding, before touching anything
 
 > I'm using this Eleventy starter. Explain which file controls the introduction
-> text on the homepage. Don't change anything yet — just tell me the file and
+> text on the homepage. Don't change anything yet, just tell me the file and
 > the specific lines.
 
 The "don't change anything yet" is doing real work. Without it you'll get a
@@ -162,7 +162,7 @@ the first time it breaks you'll be on your own with unfamiliar code.
 > Make my site look better.
 
 "Better" isn't a brief. You'll get somebody else's taste applied at random. Ask
-for one specific thing: *"the spacing between my blog post titles feels cramped —
+for one specific thing: *"the spacing between my blog post titles feels cramped,
 what should I change?"*
 
 > Rewrite this file to be cleaner.
@@ -179,7 +179,7 @@ can't fix keeps growing.
 
 ## Break something on purpose
 
-Genuinely — do this. Today, before you're depending on the site.
+Genuinely, do this. Today, before you're depending on the site.
 
 1. Make sure your work is committed (GitHub Desktop → Commit to main).
 2. Open `src/_data/site.js` and delete a comma at the end of a line.
@@ -187,11 +187,11 @@ Genuinely — do this. Today, before you're depending on the site.
 4. Paste it into an AI and ask what it means.
 5. Fix it. Watch the site come back.
 
-Then do it again with something else — delete a closing `}` in the CSS, or
+Then do it again with something else: delete a closing `}` in the CSS, or
 rename an image file so a picture breaks.
 
 The point isn't the individual errors. It's that you'll have been through the
-whole loop — break, read, understand, fix — while nothing was at stake. The next
+whole loop (break, read, understand, fix) while nothing was at stake. The next
 time it happens by accident, at 11pm, when you actually care, it'll be tedious
 rather than frightening.
 
@@ -223,7 +223,7 @@ a setting that doesn't exist, or a plugin that's been renamed, or an approach
 that worked in an older version of Eleventy.
 
 When that happens, it isn't you being bad at this. Say "that gave me this error"
-and paste it — the second answer is usually right.
+and paste it, and the second answer is usually right.
 
 The reason to understand your own site isn't to avoid using AI. It's so you can
 tell when it's wrong.

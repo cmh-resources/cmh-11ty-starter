@@ -18,7 +18,7 @@ before that badly and for free since roughly forever.
 
 ## What I do
 
-Most of my work is editorial — magazines, book covers, the occasional album
+Most of my work is editorial: magazines, book covers, the occasional album
 sleeve. I like jobs where somebody hands me a piece of writing and asks what it
 looks like. I'm slower than most people and I've stopped apologising for it.
 
@@ -32,7 +32,7 @@ looks like. I'm slower than most people and I've stopped apologising for it.
 ## Working together
 
 I take on a handful of commissions a year. If you've got something in mind,
-[send me an email](/contact/) — tell me what it's for, roughly when you need it,
+[send me an email](/contact/) and tell me what it's for, roughly when you need it,
 and what your budget looks like. I'll be honest with you about whether I'm the
 right person.
 

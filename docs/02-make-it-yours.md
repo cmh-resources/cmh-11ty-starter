@@ -6,7 +6,7 @@ Everything on this page happens in one file: **`src/_data/site.js`**.
 
 Open it in VS Code. It's long, but almost all of it is notes explaining what
 each line does. Keep `npm start` running and your browser open next to your
-editor — every time you save, the page updates, and that feedback loop is what
+editor. Every time you save, the page updates, and that feedback loop is what
 makes this fun rather than tedious.
 
 ---
@@ -16,7 +16,7 @@ makes this fun rather than tedious.
 Before you change anything:
 
 1. **Change what's between the quote marks. Keep the quote marks.**
-   `name: "Sam Rivers",` becomes `name: "Your Name",` — quotes stay.
+   `name: "Sam Rivers",` becomes `name: "Your Name",`, and the quotes stay.
 
 2. **Keep the comma at the end of the line.** It separates one setting from the
    next. A missing comma is the single most common thing that breaks this file.
@@ -40,7 +40,7 @@ tagline: "Illustrator and occasional writer, working slowly on purpose.",
 `name` shows in the top-left of every page, in the browser tab, and as the big
 heading on your homepage. It can be your name or your project's name.
 
-`tagline` sits under it on the homepage. Keep it short — one line, under about
+`tagline` sits under it on the homepage. Keep it short: one line, under about
 twelve words. It's the thing someone reads to work out whether to keep scrolling.
 
 Don't spend an hour on the tagline. Write something adequate and change it in a
@@ -77,7 +77,7 @@ photo: "/assets/images/me.jpg",
 Note the path starts with `/assets/`, not `src/assets/`. That's the address the
 browser uses, not the folder on your computer. It trips everyone up once.
 
-A square image works best — anything from 300 to 800 pixels across is plenty.
+A square image works best, and anything from 300 to 800 pixels across is plenty.
 It gets cropped to a circle. (Prefer a rounded square? See "Small changes worth
 knowing" below.)
 
@@ -122,11 +122,11 @@ surprised.
 
 **`colorMode`** decides light or dark:
 
-- `"auto"` follows whatever the visitor's own computer is set to. Recommended —
+- `"auto"` follows whatever the visitor's own computer is set to. Recommended,
   someone browsing at midnight gets dark, someone at noon gets light.
 - `"light"` and `"dark"` force one, always.
 
-**`accentColor`** overrides your theme's highlight colour — links, buttons, the
+**`accentColor`** overrides your theme's highlight colour: links, buttons, the
 line under the current menu item. Leave it empty to use the theme's own. To
 change it, put in a hex code:
 
@@ -162,12 +162,12 @@ Each line is one menu item. `label` is what people see, `url` is where it goes.
 - **Remove one:** delete the whole line.
 - **Reorder:** move the lines around.
 - **Rename:** change the label. "Notes" instead of "Blog", "Studio" instead of
-  "Portfolio" — the address stays the same, only the word changes.
+  "Portfolio", and the address stays the same, only the word changes.
 - **Add one:** copy an existing line and change both parts.
 
 The `url` must match the page's actual address, with a slash at the start and
 the end. If you add a menu item pointing at a page that doesn't exist, the link
-just 404s — nothing dramatic happens.
+just 404s. Nothing dramatic happens.
 
 **Five items is about the limit** before a phone starts wrapping them onto two
 lines. Three or four is better.
@@ -184,7 +184,7 @@ social: [
 ```
 
 These appear as small circular icons in the footer. Delete the lines you don't
-use. An empty list `social: [],` is perfectly fine — plenty of good sites have
+use. An empty list `social: [],` is perfectly fine, and plenty of good sites have
 no social links at all.
 
 Icons available: `github`, `instagram`, `bluesky`, `mastodon`, `linkedin`,
@@ -193,7 +193,7 @@ Icons available: `github`, `instagram`, `bluesky`, `mastodon`, `linkedin`,
 If you use a name that isn't on that list, the site shows the label as a small
 text pill instead. That looks fine, so don't feel stuck.
 
-For email, the url must start with `mailto:` — that's what makes it open a mail
+For email, the url must start with `mailto:`, which is what makes it open a mail
 app rather than trying to load a web page.
 
 ---
@@ -212,13 +212,13 @@ home: {
 },
 ```
 
-Three sections — work, gallery, writing — each with the same four settings:
+Three sections (work, gallery, writing) each with the same four settings:
 
-- `show…` — `true` shows it, `false` hides it entirely. No quote marks around
+- `show…`: `true` shows it, `false` hides it entirely. No quote marks around
   true and false.
-- `…Title` — the heading. Call it whatever you like.
-- `…Count` — how many items to show before the "see all" link.
-- `…LinkLabel` — the wording of that link.
+- `…Title`: the heading. Call it whatever you like.
+- `…Count`: how many items to show before the "see all" link.
+- `…LinkLabel`: the wording of that link.
 
 **If you're only building one kind of site**, turn the other two off. A writer
 sets `showProjects: false` and `showGallery: false` and gets a clean homepage
@@ -238,7 +238,7 @@ footer: {
 },
 ```
 
-`text` is one extra line — a location, a note, a joke. `""` for none.
+`text` is one extra line: a location, a note, a joke. `""` for none.
 
 `showCredit` controls the "Built with Eleventy, from a Creative Mind Habits
 starter" line. **You're welcome to set it to `false`.** The licence doesn't
@@ -263,17 +263,17 @@ forgetting.
 ## Small changes worth knowing
 
 These are in the stylesheet rather than the settings file. Open
-`src/assets/css/style.css` — it's organised into numbered sections with big
+`src/assets/css/style.css`. It's organised into numbered sections with big
 comment headers, so use **Ctrl+F** to find the bit you want.
 
-**Make the whole site wider or narrower** — section 1:
+**Make the whole site wider or narrower**, section 1:
 
 ```css
 --width: 44rem;       /* the reading column */
 --width-wide: 66rem;  /* pages with image grids */
 ```
 
-**Square photo instead of a circle** — section 5, find `.hero__photo` and
+**Square photo instead of a circle**, section 5, find `.hero__photo` and
 change:
 
 ```css
@@ -286,7 +286,7 @@ to:
 border-radius: var(--radius);
 ```
 
-**Bigger or smaller text overall** — section 2, in `body`:
+**Bigger or smaller text overall**, section 2, in `body`:
 
 ```css
 font-size: 1.0625rem;
@@ -307,7 +307,7 @@ Try `1.125rem` for larger. Small changes go a long way here.
 7. Turn off homepage sections you don't need
 8. Footer text
 
-Then stop fiddling with settings and go put your actual work in — that's
+Then stop fiddling with settings and go put your actual work in, because that's
 [part 3](03-add-your-content.md). The site is worth more with your content and
 default colours than with perfect colours and nothing in it.
 
