@@ -4,7 +4,7 @@
 
 By the end of this page you'll have the website running on your own computer,
 and you'll be able to change something and watch it update. Nothing will be on
-the internet yet — that's [step 4](04-publish.md).
+the internet yet, that's [step 4](04-publish.md).
 
 You don't need to understand everything here. Read it once, do it, and it'll
 make more sense the second time.
@@ -32,7 +32,7 @@ it.
 
 **Eleventy** is the tool that actually builds your site. It reads your writing
 and your layouts, and turns them into finished web pages. You'll basically never
-interact with it directly — you'll type `npm start` and it does its thing.
+interact with it directly. You'll type `npm start` and it does its thing.
 
 That's the whole vocabulary. Everything else you'll pick up as you go.
 
@@ -40,7 +40,7 @@ That's the whole vocabulary. Everything else you'll pick up as you go.
 
 ## Step 1: Install a code editor
 
-A code editor is a text editor that understands code — it colours things in,
+A code editor is a text editor that understands code: it colours things in,
 warns you about typos, and lets you see all your project's files in one place.
 
 **Install [Visual Studio Code](https://code.visualstudio.com/).** It's free,
@@ -48,7 +48,7 @@ it's from Microsoft, it works on Mac and Windows, and it's what most people use.
 Download it, install it like any other app, open it.
 
 You could use something else. If you already have a favourite, use that. If you
-don't, use VS Code — every guide you find online will match what's on your
+don't, use VS Code, because every guide you find online will match what's on your
 screen.
 
 ---
@@ -57,7 +57,7 @@ screen.
 
 Go to **[nodejs.org](https://nodejs.org/)** and download the version marked
 **LTS**. That stands for Long Term Support and means "the stable one". Install
-it like any other program — click through, accept the defaults, don't change
+it like any other program: click through, accept the defaults, don't change
 anything.
 
 On Windows, when the installer offers to also install "Tools for Native
@@ -110,7 +110,7 @@ Two ways. Pick whichever sounds less unpleasant.
 1. Go to the
    [starter on GitHub](https://github.com/cmh-resources/cmh-11ty-starter).
 2. Click the green **Code** button, then **Download ZIP**.
-3. Unzip it somewhere you'll find again — your Documents folder is fine. Not
+3. Unzip it somewhere you'll find again. Your Documents folder is fine. Not
    Downloads; you'll lose it.
 4. Rename the folder to whatever your site is called.
 
@@ -136,7 +136,7 @@ In VS Code: **File → Open Folder**, and pick the folder you just unzipped.
 
 You should see a list of files down the left-hand side: `src`, `docs`,
 `package.json`, and some others. If you see a folder *containing* your folder,
-you've gone one level too high — open the one with `package.json` directly
+you've gone one level too high, so open the one with `package.json` directly
 inside it.
 
 Now open a terminal in VS Code (**Terminal → New Terminal**). Because you opened
@@ -153,8 +153,20 @@ npm install
 ```
 
 This downloads everything the project needs. It takes a minute or two and
-produces a wall of text. Some of it may look like warnings. That's normal —
+produces a wall of text. Some of it may look like warnings. That's normal, and
 you're looking for it to finish, not for it to be silent.
+
+**About the "vulnerabilities" line.** At the end you'll probably see something
+like `2 high severity vulnerabilities`. It reads alarming and it isn't. npm
+checks every tool in the chain against a public list of reported bugs, and
+counts anything it finds, including bugs in tools that only ever run on your own
+computer while you build. Your published website is plain HTML and CSS with none
+of this in it. There is nothing for a stranger to attack.
+
+Don't run `npm audit fix --force` to make the message go away. That is allowed
+to install different major versions of the build tools and is a genuinely good
+way to break a working site. Plain `npm audit fix` is harmless if the number
+bothers you, but leaving it alone is fine too.
 
 When it's done, you'll have a new folder called `node_modules`. It's enormous
 and you should never open it, edit it, or worry about it. If it ever gets
@@ -176,9 +188,14 @@ After a moment you'll see something like:
 [11ty] Server at http://localhost:8080/
 ```
 
-Open **<http://localhost:8080>** in your browser.
+**Open the address printed on that line**, whatever it says. It's usually
+`localhost:8080`. If some other program on your computer already has 8080,
+Eleventy quietly takes the next free number instead, so you'd see
+`localhost:8081`. Typing 8080 in that case gets you either an error or a
+completely different program, which is confusing in a way that has nothing to
+do with your site.
 
-**That's your website.** It's running on your own computer — nobody else can see
+**That's your website.** It's running on your own computer, nobody else can see
 it, and that address only works for you. You can close the browser and it keeps
 running; you can stop it by clicking in the terminal and pressing **Ctrl+C**
 (that's Ctrl even on a Mac).
@@ -196,7 +213,7 @@ This is the bit that makes it real.
 5. Look at your browser.
 
 It changed by itself. You didn't have to refresh, or rebuild, or upload
-anything. That's what `npm start` is doing in the background — watching your
+anything. That's what `npm start` is doing in the background, watching your
 files, and rebuilding the moment you save.
 
 Leave it running while you work. Just remember it's running, or you'll wonder
@@ -214,14 +231,14 @@ in plain text files. This is the part you'll touch most.
 **Your settings** live in `src/_data/site.js`. Your name, photo, menu, colours.
 One file, and it feeds every page.
 
-**Your layouts** live in `src/_includes/`. These decide the *shape* of a page —
+**Your layouts** live in `src/_includes/`. These decide the *shape* of a page:
 where the title goes, where the menu sits. Write one layout, and every post uses
 it.
 
 **Your styling** lives in `src/assets/css/style.css`. Colours, spacing, sizes.
 
 **The build** is what `npm start` does: takes all four of those, combines them,
-and produces a finished website in the `_site` folder. You never edit `_site` —
+and produces a finished website in the `_site` folder. You never edit `_site`,
 it gets thrown away and rebuilt every time you save.
 
 Once you've got that, everything else in these docs will make sense.

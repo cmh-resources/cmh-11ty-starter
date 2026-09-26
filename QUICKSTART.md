@@ -3,16 +3,16 @@
 **The whole thing on one page.** About an hour, most of it waiting for
 downloads. Free. No experience needed.
 
-If a step doesn't go how it says here, that's normal and it's fixable —
-[when it breaks](docs/05-when-it-breaks.md) covers it.
+If a step doesn't go how it says here, that's normal and it's fixable.
+[When it breaks](docs/05-when-it-breaks.md) covers it.
 
 ---
 
 ## 1. Install two free programs · 15 min
 
-**[VS Code](https://code.visualstudio.com/)** — where you'll type.
+**[VS Code](https://code.visualstudio.com/)**: where you'll type.
 
-**[Node](https://nodejs.org/)** — what builds your site. Download the one
+**[Node](https://nodejs.org/)**: what builds your site. Download the one
 marked **LTS** and click through the installer without changing anything.
 
 **Then restart your computer.** On Windows especially, nothing works until you
@@ -25,7 +25,7 @@ do.
 At the top of [this repo](https://github.com/cmh-resources/cmh-11ty-starter):
 green **Code** button → **Download ZIP**.
 
-Unzip it into your Documents folder — not Downloads, you'll lose it — and
+Unzip it into your Documents folder, not Downloads, you'll lose it there, and
 rename the folder to whatever your site is called.
 
 You don't need a GitHub account yet.
@@ -46,15 +46,27 @@ Type this, press Enter, wait a minute:
 npm install
 ```
 
+If it ends with a line about `vulnerabilities`, ignore it. It's about the build
+tools on your own computer, not your published site, and
+[getting set up](docs/01-getting-set-up.md) explains why.
+
 Then:
 
 ```bash
 npm start
 ```
 
-Open **<http://localhost:8080>** in your browser.
+The terminal prints the address it picked:
 
-**That's your website.** It's running on your own computer — that address only
+```
+[11ty] Server at http://localhost:8080/
+```
+
+**Open the address on that line.** It's usually `localhost:8080`, but if
+something else on your computer is already using 8080 you'll get 8081 or 8082
+instead, and only the address in the terminal is right.
+
+**That's your website.** It's running on your own computer, that address only
 works for you, and nothing is on the internet yet.
 
 > This is the step that looks frightening and is two lines of typing. You can't
@@ -91,7 +103,7 @@ After that:
 
 - Replace the example projects in `src/pages/projects/`
 - Replace the artwork in `src/pages/gallery/`
-- Write a post in `src/posts/` — copy an existing one
+- Write a post in `src/posts/`, copy an existing one
 - Delete the sections you don't want
 
 Full detail: **[making it yours](docs/02-make-it-yours.md)** and
@@ -101,7 +113,7 @@ Full detail: **[making it yours](docs/02-make-it-yours.md)** and
 
 ## 5. Put it online · 20 min
 
-Quickest version — stop the preview with **Ctrl+C**, then:
+Quickest version: stop the preview with **Ctrl+C**, then:
 
 ```bash
 npm run build
@@ -113,8 +125,8 @@ That makes a folder called `_site`. Drag it onto
 Your site is live, free, with a real address you can send to people.
 
 There's a slightly longer setup that makes future updates publish themselves,
-which is worth the extra fifteen minutes —
-**[publishing](docs/04-publish.md)** covers both, plus using your own domain
+which is worth the extra fifteen minutes.
+**[Publishing](docs/04-publish.md)** covers both, plus using your own domain
 name.
 
 ---
@@ -135,7 +147,7 @@ It will. Everyone breaks this constantly; the only difference is they've
 stopped finding it alarming.
 
 - **Ctrl+Z** undoes most things
-- The red text in the terminal names the **file** and the **line** — that's the
+- The red text in the terminal names the **file** and the **line**, and that's the
   bit to read, ignore the rest
 - **[When it breaks](docs/05-when-it-breaks.md)** has the five problems you'll
   actually hit

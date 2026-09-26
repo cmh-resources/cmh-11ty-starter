@@ -3,8 +3,8 @@
 You don't need to become a developer before you're allowed to make your own
 website.
 
-This is a complete, working website — blog, portfolio, gallery, about page, the
-lot — that you download and make yours. It's for the person who's used Wix or
+This is a complete, working website: blog, portfolio, gallery, about page, the
+lot, and you download it and make yours. It's for the person who's used Wix or
 Squarespace or Canva, wants something that actually feels like theirs, and has
 been put off by every tutorial that opens with "first, install Node and clone
 the repository."
@@ -58,7 +58,8 @@ npm install
 npm start
 ```
 
-Then open <http://localhost:8080>. Edit `src/_data/site.js`, save, and watch the
+Then open the address the terminal prints (usually <http://localhost:8080>, but
+take it from the terminal). Edit `src/_data/site.js`, save, and watch the
 page change by itself.
 
 ---
@@ -91,8 +92,8 @@ don't yet know what to ask for, what should exist, whether what came back is
 right, or what to do when it breaks.
 
 This starter is the missing middle. You get a structure that already works, so
-your questions become specific and answerable — "which file controls the
-homepage introduction?" rather than "how do I make a website?" — and you stay in
+your questions become specific and answerable, "which file controls the
+homepage introduction?" rather than "how do I make a website?", and you stay in
 control of a thing you understand.
 
 Three pieces, and you need all three: the **template** gives you structure, the
@@ -103,7 +104,7 @@ with the parts you haven't learned yet.
 
 ## What it's built on
 
-[Eleventy](https://www.11ty.dev/) — a static site generator. It takes your
+[Eleventy](https://www.11ty.dev/), a static site generator. It takes your
 writing and your layouts and turns them into a plain, fast website. No database,
 no logins, no monthly fee, nothing to keep updated for security. The finished
 site is just files, which is why you can host it for free and why it'll still
@@ -119,7 +120,7 @@ with you.
 | Command | What it does |
 |---|---|
 | `npm install` | Downloads the tools. Run once, at the start. |
-| `npm start` | Runs the site on your computer at `localhost:8080` and reloads when you save. |
+| `npm start` | Runs the site on your computer, at `localhost:8080` unless that port is taken, and reloads when you save. The terminal prints the address. |
 | `npm run build` | Makes the finished site in the `_site` folder. |
 | `npm run clean` | Deletes the `_site` folder. Occasionally useful when things get weird. |
 
@@ -130,4 +131,4 @@ with you.
 Made by [Creative Mind Habits](https://creativemindhabits.com). If you build
 something with it, I'd genuinely like to see it.
 
-MIT licensed — see [LICENSE](LICENSE).
+MIT licensed, see [LICENSE](LICENSE).

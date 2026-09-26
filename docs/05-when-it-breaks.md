@@ -1,6 +1,6 @@
 # 5. When it breaks
 
-It will break. Not because you're doing it wrong — because this is what building
+It will break. Not because you're doing it wrong. It's because this is what building
 something is like. Professional developers break things dozens of times a day.
 The difference is they've stopped finding it alarming.
 
@@ -34,7 +34,7 @@ did.
 
 ## How to read an error
 
-When something goes wrong, the terminal — the panel at the bottom of VS Code —
+When something goes wrong, the terminal, the panel at the bottom of VS Code,
 fills up with red text. It looks like a lot. It usually isn't.
 
 Here's a real one:
@@ -51,9 +51,9 @@ Here's a real one:
 
 Ignore everything except three things:
 
-- **Which file** — `./src/posts/my-new-post.md`
-- **Which line** — `(3:30)` means line 3
-- **The little arrow** — pointing at exactly the character it choked on
+- **Which file**: `./src/posts/my-new-post.md`
+- **Which line**: `(3:30)` means line 3
+- **The little arrow**: pointing at exactly the character it choked on
 
 That's the whole skill. The file, the line, the arrow. The rest of the wall of
 text is the computer explaining itself to other computers.
@@ -63,9 +63,35 @@ is often just knock-on damage.
 
 ---
 
-## The five things that will actually happen to you
+## The six things that will actually happen to you
 
-### 1. A colon in your front matter
+### 1. The address doesn't work, or it opens something else
+
+**Looks like:** you type `localhost:8080` and get "can't connect", or a
+completely different program appears.
+
+Eleventy asks for port 8080. If another program on your computer already has it,
+Eleventy takes the next free number instead and says so, quietly, in the
+terminal:
+
+```
+[11ty] Server at http://localhost:8081/
+```
+
+**Use the address on that line, not the one in the guide.** This is the single
+most common way the first run goes sideways, and nothing is actually wrong. It
+just means you already run something else that wanted 8080, which is common
+enough that plenty of people hit it.
+
+If you'd rather always have the same address, you can pin one:
+
+```bash
+npx @11ty/eleventy --serve --port=3000
+```
+
+---
+
+### 2. A colon in your front matter
 
 **Looks like:** `bad indentation of a mapping entry`
 
@@ -86,7 +112,7 @@ mark. When in doubt, quote it.
 
 ---
 
-### 2. A missing comma in site.js
+### 3. A missing comma in site.js
 
 **Looks like:** a wall of red mentioning `SyntaxError` and `site.js`
 
@@ -97,7 +123,7 @@ name: "My Site"          ← missing comma
 tagline: "Hello",
 ```
 
-**Fix:** add the comma. VS Code usually shows a red squiggle at the exact spot —
+**Fix:** add the comma. VS Code usually shows a red squiggle at the exact spot,
 scroll up through the file looking for it.
 
 The same goes for deleting a quote mark by accident. `name: "My Site,` is
@@ -105,7 +131,7 @@ broken; the closing quote went missing.
 
 ---
 
-### 3. An image that doesn't show up
+### 4. An image that doesn't show up
 
 **Looks like:** a broken-image icon, or nothing at all. No error in the terminal.
 
@@ -123,23 +149,23 @@ Ninety-five percent of the time it's number three.
 
 ---
 
-### 4. A page that won't appear
+### 5. A page that won't appear
 
 **Looks like:** you made a page, there's no error, and the address 404s.
 
 Check:
 
-- Does the front matter have a `permalink:` with slashes on both ends —
+- Does the front matter have a `permalink:` with slashes on both ends?
   `/now/`, not `now`?
 - Does it have a `layout:` line?
 - Is the whole front matter block between two lines of exactly `---`?
 - Did you add it to `nav:` in `site.js`? (The page can exist without being in
-  the menu — try typing the address directly to find out which problem you have.)
+  the menu, so try typing the address directly to find out which problem you have.)
 - Is it a draft? A `draft: true` post won't appear on the published site at all.
 
 ---
 
-### 5. The page stopped updating when you save
+### 6. The page stopped updating when you save
 
 **Looks like:** you save, and nothing happens.
 
@@ -147,7 +173,7 @@ Usually one of:
 
 - **The preview isn't running.** Look at your terminal. If you can type a new
   command, it stopped. Run `npm start` again.
-- **The last build failed.** Scroll up in the terminal for red text — it's
+- **The last build failed.** Scroll up in the terminal for red text. It's
   serving the last version that worked. Fix the error and it'll catch up.
 - **The browser is caching.** Force-refresh with **Ctrl+Shift+R**
   (**Cmd+Shift+R** on Mac).
@@ -184,20 +210,20 @@ Delete the `node_modules` folder entirely, then `npm install`. Takes a few
 minutes. Cures a whole category of weird.
 
 **6. Ask an AI, properly.**
-Not "my site is broken". Copy the actual error and ask specifically — see
+Not "my site is broken". Copy the actual error and ask specifically. See
 [Working with AI](ai-prompts.md), which has a prompt written for exactly this.
 
 ---
 
 ## Undo, at three different sizes
 
-**Small — the last few edits:** **Ctrl+Z** in the file.
+**Small, the last few edits:** **Ctrl+Z** in the file.
 
-**Medium — a whole file, back to how it was:** if you're using GitHub Desktop,
+**Medium, a whole file, back to how it was:** if you're using GitHub Desktop,
 find the file in the Changes list, right-click, **Discard Changes**. It goes
 back to your last commit as if you'd never touched it.
 
-**Large — the entire site, back to yesterday:** in GitHub Desktop, the History
+**Large, the entire site, back to yesterday:** in GitHub Desktop, the History
 tab shows every commit you've made. Right-click one and **Revert** to undo it.
 
 This is the real reason to commit often. Every commit is a save point. Committing
@@ -208,13 +234,13 @@ more than thirty seconds from safety.
 
 ## Getting help without being told to learn JavaScript first
 
-**[The Eleventy docs](https://www.11ty.dev/docs/)** — thorough, and more
+**[The Eleventy docs](https://www.11ty.dev/docs/)**: thorough, and more
 readable than most.
 
-**[The Eleventy Discord](https://www.11ty.dev/blog/discord/)** — genuinely
+**[The Eleventy Discord](https://www.11ty.dev/blog/discord/)**: genuinely
 friendly, unusually so. Beginner questions are welcome.
 
-**An AI assistant** — best for "what does this error mean" and "which file
+**An AI assistant**: best for "what does this error mean" and "which file
 controls X". See [Working with AI](ai-prompts.md).
 
 When you ask anywhere, include: what you were trying to do, what you changed,
